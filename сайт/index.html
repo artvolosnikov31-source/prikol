@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d18">
+<title>Есть один вопрос 💌</title>
+<style>
+:root{--pink:#ff4d8d;--purple:#8b5cf6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#100d18;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 15% 15%,#7c3aed55,transparent 35%),radial-gradient(circle at 90% 80%,#ec489955,transparent 35%);pointer-events:none}
+.phone{position:relative;width:min(100%,440px);min-height:100svh;padding:22px 22px 30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#171324ee,#0d0b13f5);border-inline:1px solid #ffffff12;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;color:#c9bfd7;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.logo{font-weight:800;color:#fff;letter-spacing:.02em}.logo span{color:var(--pink)}
+.progress{height:4px;background:#ffffff20;border-radius:20px;margin-top:18px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .35s}
+.content{padding:42px 0 30px;animation:appear .45s ease}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eyebrow{color:#ff8db7;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.04;letter-spacing:-.045em;margin:0 0 18px}
+p{color:#cfc8d9;font-size:16px;line-height:1.65;margin:0 0 24px}
+.emoji{font-size:54px;margin-bottom:22px;filter:drop-shadow(0 8px 18px #ff4d8d44)}
+.card{background:#ffffff0b;border:1px solid #ffffff18;border-radius:24px;padding:20px;margin:18px 0}
+.options{display:grid;gap:12px}
+button{font:inherit;cursor:pointer;border:0}
+.option{width:100%;text-align:left;padding:17px 18px;border-radius:17px;color:#fff;background:#ffffff10;border:1px solid #ffffff20;display:flex;align-items:center;justify-content:space-between;transition:.2s}
+.option:hover{background:#ffffff1a;transform:translateY(-2px);border-color:#ff8db7}
+.option.selected{background:#ff4d8d24;border-color:var(--pink)}
+.option small{color:#c9bfd7}
+.primary{width:100%;padding:17px 20px;border-radius:18px;color:white;font-weight:800;background:linear-gradient(100deg,#8b5cf6,#ec4899);box-shadow:0 12px 30px #c0266040;transition:.2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary:disabled{opacity:.6;cursor:wait;transform:none}
+.secondary{background:transparent;color:#c9bfd7;padding:12px}
+.actions{display:grid;gap:10px;margin-top:24px}
+.yesno{position:relative;min-height:65px;display:flex;align-items:center;gap:12px}
+.yesno .primary{width:auto;flex:1}
+.no{padding:16px 18px;border-radius:18px;background:#ffffff10;color:#b9b1c5;border:1px solid #ffffff20;transition:transform .15s}
+.note{font-size:12px;color:#8f879c;text-align:center;margin-top:16px}
+.footer{display:flex;justify-content:space-between;align-items:center;color:#81798d;font-size:11px}
+.pill{padding:8px 11px;border:1px solid #ffffff20;border-radius:99px}
+input{width:100%;padding:16px;border-radius:15px;background:#ffffff10;border:1px solid #ffffff25;color:#fff;font:inherit;outline:none}
+input:focus{border-color:var(--pink)}
+.result{font-size:18px;color:#fff;font-weight:650}
+@media(min-width:600px){.phone{min-height:850px;height:min(92vh,900px);border:1px solid #ffffff20;border-radius:32px;box-shadow:0 30px 100px #0009}}
+</style>
+</head>
+<body>
+<main class="phone">
+  <header>
+    <div class="top"><div class="logo">маленький <span>вопрос</span></div><div id="counter">для тебя ♡</div></div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+  </header>
+  <section class="content" id="content" aria-live="polite">
+    <div class="emoji">💌</div>
+    <div class="eyebrow">небольшое сообщение</div>
+    <h1>Я хотел тебе написать…</h1>
+    <p>Но всё никак не знал, с чего начать диалог. Поэтому решил зайти немного интереснее — и задать тебе несколько вопросов 😊</p>
+    <div class="card"><p style="margin:0">Обещаю, тут нет сложных вопросов. Только один маленький план на приятную встречу.</p></div>
+    <button class="primary" onclick="next()">Ну что, начнём? ✨</button>
+  </section>
+  <footer class="footer"><span class="pill">сделано с симпатией</span><span>♡</span></footer>
+</main>
+<script>
+let step=0, pickedPlace='', homeAnswer='';
+const content=document.getElementById('content'), bar=document.getElementById('bar'), counter=document.getElementById('counter');
+function render(html){content.innerHTML=html;content.style.animation='none';void content.offsetWidth;content.style.animation='appear .45s ease';}
+function next(){step++;show();}
+function show(){
+  bar.style.width=(step/4*100)+'%';
+  counter.textContent=step===0?'для тебя ♡':`вопрос ${Math.min(step,4)} из 4`;
+  if(step===1){
+    render(`<div class="emoji">🏡</div><div class="eyebrow">вопрос первый</div><h1>Когда ты вернёшься домой?</h1><p>Хочу понять, когда можно будет украсть немного твоего времени для прогулки 😊</p><div class="card"><input id="home" type="text" maxlength="250" placeholder="Например: в пятницу вечером…"></div><button class="primary" onclick="saveHome()">Ответить →</button>`);
+  } else if(step===2){
+    render(`<div class="emoji">🚶‍♀️</div><div class="eyebrow">вопрос второй</div><h1>Может, сходим погулять?</h1><p>Можно провести время вместе, поболтать и куда-нибудь сходить ☕</p><div class="yesno"><button class="primary" onclick="next()">Да, давай! 💗</button><button class="no" id="noBtn" onpointerenter="dodge()" onclick="dodge()">Нет</button></div><div class="note">Кажется, кнопка «нет» сегодня немного стесняется 🙈</div>`);
+  } else if(step===3){
+    render(`<div class="emoji">📍</div><div class="eyebrow">вопрос третий</div><h1>Куда тебе хотелось бы сходить?</h1><p>Выбирай, что больше по настроению. Или предложи свой вариант!</p><div class="options">
+      <button class="option" onclick="choose(this,'Кофейня ☕')">☕ Кофейня <small>кофе и разговоры</small></button>
+      <button class="option" onclick="choose(this,'Кафе 🍰')">🍰 Кафе <small>что-нибудь вкусное</small></button>
+      <button class="option" onclick="choose(this,'Каток ⛸️')">⛸️ Каток <small>покататься и согреться чаем</small></button>
+      <button class="option" onclick="choose(this,'Боулинг 🎳')">🎳 Боулинг <small>немного активности в тепле</small></button>
+    </div><div class="actions"><button class="primary" onclick="if(pickedPlace)next();else alert('Выбери вариант 😊')">Мне нравится этот вариант →</button><button class="secondary" onclick="customPlace()">У меня есть своя идея</button></div>`);
+  } else if(step===4){
+    render(`<div class="emoji">🫶</div><div class="eyebrow">и последний вопрос</div><h1>Как дела вообще?</h1><p>Правда интересно, как ты. Надеюсь, у тебя всё хорошо 💗</p><div class="card"><input id="mood" type="text" maxlength="500" placeholder="Расскажи, как ты…"></div><button class="primary" id="sendBtn" onclick="finish()">Отправить ответ ✨</button><div class="note" id="sendNote">Ответы отправятся автору приглашения в Telegram.</div>`);
+  }
+}
+function saveHome(){const v=document.getElementById('home').value.trim();if(!v){alert('Напиши хотя бы примерно 😊');return;}homeAnswer=v;next();}
+function choose(el,v){pickedPlace=v;document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
+function customPlace(){const v=prompt('Куда бы тебе хотелось?');if(v&&v.trim()){pickedPlace=v.trim().slice(0,100);next();}}
+function dodge(){const b=document.getElementById('noBtn');if(!b)return;const x=(Math.random()-.5)*100,y=(Math.random()-.5)*70;b.style.transform=`translate(${x}px,${y}px)`;}
+async function finish(){
+ const mood=document.getElementById('mood')?.value.trim()||'Не указала';
+ const btn=document.getElementById('sendBtn'), note=document.getElementById('sendNote');
+ btn.disabled=true;btn.textContent='Отправляем…';
+ const payload={home:homeAnswer,walk:'Да, давай!',place:pickedPlace||'Выберем вместе',mood};
+ try{
+   const response=await fetch('/.netlify/functions/send-answer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+   if(!response.ok) throw new Error('send failed');
+   render(`<div class="emoji">💖</div><div class="eyebrow">ответ отправлен</div><h1>Спасибо, что ответила!</h1><p>Твои ответы уже отправлены. Надеюсь, скоро увидимся 😊</p><div class="card"><p class="result">Когда домой: ${escapeHtml(payload.home)}</p><p class="result">Пойдём гулять: ${escapeHtml(payload.walk)}</p><p class="result">Куда: ${escapeHtml(payload.place)}</p><p class="result">Как дела: ${escapeHtml(payload.mood)}</p></div><p>Хорошего тебе дня! ☺️</p>`);
+   bar.style.width='100%';counter.textContent='спасибо ♡';
+ }catch(e){
+   btn.disabled=false;btn.textContent='Попробовать отправить ещё раз';
+   note.textContent='Не получилось отправить ответ. Попробуй ещё раз чуть позже.';
+ }
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
