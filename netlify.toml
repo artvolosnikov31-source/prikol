@@ -1,0 +1,6 @@
+# Static site (plain HTML, no build step) living in the "сайт" folder,
+# plus one Netlify Function that forwards answers to Telegram.
+[build]
+  command = ""
+  publish = "сайт"
+  functions = "сайт/netlify/functions"
